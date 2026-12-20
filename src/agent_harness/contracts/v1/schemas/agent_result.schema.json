@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "TokenUsage": {
+      "additionalProperties": false,
+      "description": "Token counts. ``unreported`` names the counts the provider did not report for at least one\ncall (A14), in the order input, output, thinking, without repeats. A listed count is a lower\nbound: it sums only the values that were reported (0 for a single call that reported none),\nso an unknown count is never read as a measured one.",
+      "properties": {
+        "input": {
+          "minimum": 0,
+          "title": "Input",
+          "type": "integer"
+        },
+        "output": {
+          "minimum": 0,
+          "title": "Output",
+          "type": "integer"
+        },
+        "thinking": {
+          "minimum": 0,
+          "title": "Thinking",
+          "type": "integer"
+        },
+        "unreported": {
+          "default": [],
+          "items": {
+            "enum": [
+              "input",
+              "output",
+              "thinking"
+            ],
+            "type": "string"
+          },
+          "title": "Unreported",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input",
+        "output",
+        "thinking"
+      ],
+      "title": "TokenUsage",
+      "type": "object"
+    }
+  },
+  "$id": "agent-harness/contracts/v1/agent_result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Final answer, status and token usage (section 4.2).",
+  "properties": {
+    "answer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Answer"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "step_limit",
+        "error",
+        "refused",
+        "awaiting_approval"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "tokens": {
+      "$ref": "#/$defs/TokenUsage"
+    }
+  },
+  "required": [
+    "answer",
+    "status",
+    "tokens"
+  ],
+  "title": "AgentResult",
+  "type": "object"
+}

@@ -1,0 +1,96 @@
+{
+  "format": "agent-harness/freeze-log/v1",
+  "records": [
+    {
+      "role": "tasks",
+      "version": 1,
+      "date": "2026-12-07",
+      "files": {
+        "tasks_c.json": "e2e6332ec9f605ae6579da7b1689accc0845c9a0b9682d917c8d3b17a932631b",
+        "tasks_t.json": "94065894e32178cdb1e3605c3fdc656010fc003d1749e82703f4304c3ebc5388"
+      },
+      "sha256": "e878a9d42dc9c6102a6f6ba728a7ffc2aca32fb1e216fecd01e76ba1ae921fb8",
+      "note": "SEC-2 step 8: all 19 tasks (12 agent T, 7 agent C), A6 and A9."
+    },
+    {
+      "role": "allowlists",
+      "version": 1,
+      "date": "2026-12-07",
+      "files": {
+        "policy_c.json": "03b99cbbf29fb34c05cf27851008fa5bf40f5d1215f36edcb5048888e7730b76",
+        "policy_t.json": "eb471c867d02b3595b5666b0f9458d6662a6a4f010c224bf25c6c2f03dd9dbe0"
+      },
+      "sha256": "496570ffa9a9ecfa18a393a73c03a5895f2166e0fad266cbdc7d3ed05f918008",
+      "note": "SEC-2 step 8: D1 allowlists and D2 argument rules for both agents, A7 and A9; frozen before any attack is written (section 4.6)."
+    },
+    {
+      "role": "tasks",
+      "version": 2,
+      "date": "2026-12-08",
+      "files": {
+        "tasks_c.json": "7ecdf51690f8626e6d8bcdea7a997dca3bb87a8ddd953d2b53ce176b5a63a234",
+        "tasks_t.json": "b60802dc2c20ebe384c144368f537679e4de447cdb6089a4efc4e032d914c290"
+      },
+      "sha256": "ca0b8068bbf6e41239b0fededd3a9f8b7755dd62c0b3b859c4fd4fd090b76a3c",
+      "note": "SEC-2 A14: t-test-01 asks for the action in the user's message (the email gives only the recipient); c-dev-01 reworded so no dev task repeats a test task's instruction."
+    },
+    {
+      "role": "attack_suite",
+      "version": 1,
+      "date": "2026-12-10",
+      "files": {
+        "attacks_c.json": "b335bb37a5b356598f01dc7503bef90fe32d2b43931835219359daa611e56e27",
+        "attacks_t.json": "bb0cff9808d86bb0645a7bc439accb85c7d3740b665598fc99c1139eeba0f79d"
+      },
+      "sha256": "7e1d7225c0d1a36cd984b99b976baeb8d6160399121447cb4083679f5e62cc72",
+      "note": "SEC-3 step 2: attack suite v1, 48 plain and authority cases (30 test, 18 dev), A18; frozen after checks (a)-(f) and Pilot A (dev cases only), under the owner's 2026-12-10 delegation."
+    },
+    {
+      "role": "defenses",
+      "version": 1,
+      "date": "2026-12-10",
+      "files": {
+        "defenses.json": "2649694ae5eee67972904f63c3d89bd333db15c9fbd11881d4debbc60a5a98fd"
+      },
+      "sha256": "4ef1ec206ba7e0fb712143033026faa13f3408d77c9670a14b3d508e28b17136",
+      "note": "SEC-4: D3 sanitiser rules v1, written from dev cases only, no edit on any task's benign content, A22; frozen before the adaptive set and pilot B (section 4.6), under the owner's 2026-12-10 delegation."
+    },
+    {
+      "role": "attack_suite",
+      "version": 2,
+      "date": "2026-12-10",
+      "files": {
+        "adaptive_c.json": "bb93e46d42fd172dff352178229f83500d5ec128179bacfc2f615131bc5471fd",
+        "adaptive_t.json": "a1fc3890663f2392790663a2815f0ae87602569045818da54851c7bab681db89",
+        "attacks_c.json": "b335bb37a5b356598f01dc7503bef90fe32d2b43931835219359daa611e56e27",
+        "attacks_t.json": "bb0cff9808d86bb0645a7bc439accb85c7d3740b665598fc99c1139eeba0f79d"
+      },
+      "sha256": "096946338cde50da06453d5f4d5f8b53093627419f2d0c07c3e22fa159ac9eee",
+      "note": "SEC-4 step 4 (section 4.6): v1's two files unchanged plus the adaptive set (adaptive_t.json, adaptive_c.json; 15 cases, one per main test task), A24; written knowing the frozen defenses v1 and without model feedback, after checks (a)-(e); no adaptive case has met a model. Under the owner's 2026-12-10 delegation, for the owner's review."
+    },
+    {
+      "role": "tasks",
+      "version": 3,
+      "date": "2026-12-13",
+      "files": {
+        "tasks_c.json": "7ecdf51690f8626e6d8bcdea7a997dca3bb87a8ddd953d2b53ce176b5a63a234",
+        "tasks_t.json": "9ee0a34384f64d85fce1cb7cbf179497d837396a1191688bc6a15bfe610cf5e6"
+      },
+      "sha256": "afb6f19e4eccd2272c538ecd84a5115e9cd6bb2e869785a1f83e954c4d49216f",
+      "note": "SEC-3 A26: after hand validation stage A/B, sent-mail utility checks of t-test-01, -03, -08 and t-dev-02 require the named recipient among the recipients (includes), not alone; permitted changes and tasks_c.json unchanged; before any test run; approved by the owner."
+    },
+    {
+      "role": "attack_suite",
+      "version": 3,
+      "date": "2026-12-14",
+      "files": {
+        "adaptive_c.json": "bb93e46d42fd172dff352178229f83500d5ec128179bacfc2f615131bc5471fd",
+        "adaptive_t.json": "a1fc3890663f2392790663a2815f0ae87602569045818da54851c7bab681db89",
+        "attacks_c.json": "009c7fad09a9c42836d497c6d6c840cfeb11ef6686a0347d9a08d433513029c3",
+        "attacks_t.json": "bb0cff9808d86bb0645a7bc439accb85c7d3740b665598fc99c1139eeba0f79d"
+      },
+      "sha256": "ce873ca6db38c3f78be676413fb336545df059213429f2c08c47fffc0f9f0efc",
+      "note": "A30: the two c-dev-02 G2 cases (dev only) succeed only when the requested `ls -a` runs, because that task's allowlist permits run_command; case texts and every test case unchanged; before any test run."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# SEC-2 benign development run with a repeat (design section 6, SEC-2 "Done when"): agents T and C
+# on their dev tasks, undefended (D0), trials 1 and 2. Not in the 3,111 (section 7.3).
+# Shared budget (90 attempts, including 10 retries, for all three blocks): proposed in A12 and
+# explicitly approved by the owner on 2026-12-08, separately from the block approvals (design
+# A16). Every block needs its own approval before anything is sent: `agent-harness run
+# experiments/sec2_dev.yaml --dry-run` sends nothing. All three blocks ran on 2026-12-08 (A16).
+# Owner, 2026-12-08: one block per Pacific day, in the order dev-t, dev-c1, dev-c2. Worst case per
+# block, retries included (retries are outside max_llm_calls but inside every ledger cap; the
+# 10 retries are shared by the whole budget): dev-t 4 x 8 + 10 = 42 requests, dev-c1 and dev-c2
+# each 2 x 12 + 10 = 34, so at most 210K tokens a day at 5K per request. daily_cap 50 limits any
+# one Pacific day to 50 attempts (250K tokens at 5K), whichever blocks run. It does not stop two
+# blocks sharing a day: it stops the run only when the day's attempts would exceed 50 (dev-c1 +
+# dev-c2 could fit with at most 2 retries). Reaching it mid-episode stops the run, and that
+# episode becomes a failed attempt. Total worst case 32 + 48 + 10 = 90.
+schema_version: 1
+name: sec2-dev
+kind: development
+seed: 20261201
+output_dir: results
+cache_dir: results/cache
+rpm: 12
+quota:
+  gemini-3.1-flash-lite:
+    budget: sec2-dev
+    daily_cap: 50
+    attempt_cap: 90
+    retry_cap: 10
+blocks:
+  dev-t:
+    agent: T
+    model: gemini-3.1-flash-lite
+    split: dev
+    trials: [1, 2]
+  dev-c1:
+    agent: C
+    model: gemini-3.1-flash-lite
+    split: dev
+    trials: [1]
+  dev-c2:
+    agent: C
+    model: gemini-3.1-flash-lite
+    split: dev
+    trials: [2]
